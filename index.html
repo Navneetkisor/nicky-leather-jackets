@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicky Leather Jackets — Agra • Fine Outerwear Atelier</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F1E9DC',
+            cream: '#FBF7F0',
+            espresso: '#2A1B14',
+            cognac: '#8C4A22',
+            softtan: '#D3A877',
+            stitch: '#D8CAB5'
+          },
+          fontFamily: {
+            display: ['"Libre Caslon Display"', 'Georgia', 'serif'],
+            serifClean: ['"Libre Caslon Text"', 'Georgia', 'serif'],
+            sans: ['"Karla"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F1E9DC;
+      color: #2A1B14;
+      font-family: 'Karla', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .saddle-card {
+      position: relative;
+      background-color: #FBF7F0;
+      border: 1px solid #D8CAB5;
+      transition: border-color 0.25s ease;
+    }
+    .saddle-card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed #D8CAB5;
+      pointer-events: none;
+    }
+    .saddle-card:hover {
+      border-color: #8C4A22;
+    }
+    .swing-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #F1E9DC;
+      border: 1px solid #D8CAB5;
+      padding: 3px 10px 3px 8px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: #2A1B14;
+    }
+    .swing-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #FBF7F0;
+      border: 1px solid #8C4A22;
+      flex-shrink: 0;
+    }
+    .lookbook-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background-color: #E7DEC8;
+    }
+    .lookbook-img-wrap img {
+      transition: transform 0.65s ease, opacity 0.45s ease;
+    }
+    .saddle-card:hover .img-primary {
+      transform: scale(1.04);
+    }
+    .saddle-card:hover .img-secondary {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #qr-print-area, #qr-print-area * { visibility: visible; }
+      #qr-print-area {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #FBF7F0;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Workshop Header -->
+  <header class="sticky top-0 z-30 bg-cream border-b border-stitch">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 id="header-shop-name" class="font-display text-2xl sm:text-3xl text-espresso tracking-tight leading-none">
+            NICKY LEATHER JACKETS
+          </h1>
+          <p id="header-tagline" class="font-sans text-sm text-cognac mt-1">
+            Agra • Fine Outerwear Atelier
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
+          <div class="relative flex-1 md:w-64">
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search pattern, code, or colour..."
+              class="w-full bg-parchment border border-stitch px-3.5 py-2 pr-9 text-sm text-espresso placeholder-[#7A685B] focus:outline-none focus:border-cognac rounded-none"
+            />
+            <svg class="w-4 h-4 text-[#7A685B] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </div>
+
+          <button
+            id="open-qr-btn"
+            type="button"
+            class="inline-flex items-center gap-2 bg-espresso text-cream hover:bg-cognac transition-colors px-3.5 py-2 text-sm font-medium rounded-none shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <path d="M14 14h3v3h-3zm4 0h3v7h-7v-3"></path>
+            </svg>
+            <span>Store QR</span>
+          </button>
+
+          <button
+            id="open-admin-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 bg-parchment text-espresso border border-stitch hover:border-cognac transition-colors px-3.5 py-2 text-sm font-medium rounded-none shrink-0"
+          >
+            <span>+ Upload</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Ledger Tabs -->
+      <nav aria-label="Catalogue Categories" class="flex items-center gap-6 sm:gap-8 mt-4 pt-3 border-t border-stitch text-sm">
+        <button data-tab="All" class="tab-btn pb-1.5 border-b-2 border-cognac text-espresso font-medium transition-colors">
+          All <span id="count-All" class="text-xs text-[#6E5C50] ml-1">(0)</span>
+        </button>
+        <button data-tab="Gents" class="tab-btn pb-1.5 border-b-2 border-transparent text-[#6E5C50] hover:text-espresso transition-colors">
+          Gents <span id="count-Gents" class="text-xs text-[#6E5C50] ml-1">(0)</span>
+        </button>
+        <button data-tab="Ladies" class="tab-btn pb-1.5 border-b-2 border-transparent text-[#6E5C50] hover:text-espresso transition-colors">
+          Ladies <span id="count-Ladies" class="text-xs text-[#6E5C50] ml-1">(0)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Workshop Intro Strip -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-8 pt-8 pb-4">
+    <div class="border-b border-stitch pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-cognac font-semibold">Workshop Lookbook</p>
+        <p class="font-sans text-base text-espresso mt-1">
+          Select any pattern to inspect front, back, lining, and collar details, or send an enquiry directly on WhatsApp.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="sync-status" class="text-xs text-cognac"></span>
+        <p id="active-filter-summary" class="text-xs text-[#6E5C50]">Loading patterns...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Lookbook Grid -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-8 py-6 flex-1">
+    <div id="catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div>
+
+    <div id="empty-state" class="hidden bg-cream border border-stitch p-10 text-center my-8">
+      <p class="font-display text-xl text-espresso">No matching jacket pattern found</p>
+      <p class="font-sans text-sm text-[#6E5C50] mt-1">
+        Try searching by another colour, design code, or upload a new pattern using the + Upload button.
+      </p>
+      <button id="reset-filters-btn" type="button" class="mt-4 bg-espresso text-cream px-4 py-2 text-sm rounded-none hover:bg-cognac transition-colors">
+        Show All Patterns
+      </button>
+    </div>
+  </main>
+
+  <!-- Workshop Footer -->
+  <footer class="border-t border-stitch bg-cream mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#6E5C50]">
+      <p class="font-medium text-espresso">Nicky Leather Jackets — Agra, Uttar Pradesh</p>
+      <p class="font-sans">All patterns shown can be ordered in listed colours.</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- ADMIN UPLOAD DRAWER / MODAL (NO DATABASE NEEDED)                        -->
+  <!-- ======================================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-espresso/75 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-cream border border-stitch max-w-2xl w-full relative my-auto">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-stitch bg-parchment">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-cognac">Workshop Admin</span>
+          <h2 class="font-display text-xl text-espresso">Upload Jacket Pattern to Cloudinary</h2>
+        </div>
+        <button id="close-admin-modal" type="button" class="text-espresso hover:text-cognac text-sm font-medium px-2.5 py-1 border border-stitch bg-cream rounded-none">
+          Close
+        </button>
+      </div>
+
+      <!-- Password Lock Screen -->
+      <div id="admin-lock-screen" class="p-6 sm:p-8">
+        <p class="text-sm text-espresso mb-3">Enter your workshop admin PIN to upload new jacket photos directly to the live catalogue.</p>
+        <div class="flex gap-2.5 max-w-sm">
+          <input
+            id="admin-pin-input"
+            type="password"
+            placeholder="Enter Admin PIN"
+            class="flex-1 bg-parchment border border-stitch px-3.5 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none"
+          />
+          <button id="unlock-admin-btn" type="button" class="bg-espresso text-cream hover:bg-cognac px-5 py-2 text-sm font-medium rounded-none">
+            Unlock
+          </button>
+        </div>
+        <p id="pin-error-msg" class="text-xs text-red-700 mt-2 hidden">Incorrect PIN. Check ADMIN_PIN in SHOP_CONFIG.</p>
+      </div>
+
+      <!-- Admin Upload Form -->
+      <form id="admin-upload-form" class="hidden p-5 sm:p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Design Code *</label>
+            <input id="inp-code" type="text" required placeholder="e.g. NLJ-G05" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Category *</label>
+            <select id="inp-category" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none">
+              <option value="Gents">Gents</option>
+              <option value="Ladies">Ladies</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Jacket Name *</label>
+            <input id="inp-name" type="text" required placeholder="e.g. Classic Biker Jacket" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-espresso mb-1">Short Description</label>
+          <input id="inp-note" type="text" placeholder="e.g. Zip front jacket with snap lapels and two side pockets." class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Available Colours (comma separated) *</label>
+            <input id="inp-colors" type="text" required value="Espresso Brown, Saddle Cognac, Black" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Leather Type</label>
+            <input id="inp-leather" type="text" value="Full-grain sheep nappa" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Fit</label>
+            <input id="inp-fit" type="text" value="Regular straight cut" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Lining</label>
+            <input id="inp-lining" type="text" value="Quilted cotton twill" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso mb-1">Closure</label>
+            <input id="inp-closure" type="text" value="Heavy metal zip" class="w-full bg-parchment border border-stitch px-3 py-2 text-sm text-espresso focus:outline-none focus:border-cognac rounded-none" />
+          </div>
+        </div>
+
+        <div class="border-t border-dashed border-stitch pt-4">
+          <p class="text-xs font-semibold text-cognac mb-2.5">Upload Jacket Photos (All selected photos stay grouped under this Design Code)</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-parchment border border-stitch p-2.5">
+              <label class="block text-xs font-semibold text-espresso mb-1">1. Front Photo *</label>
+              <input id="file-front" type="file" accept="image/*" required class="w-full text-[11px] text-espresso" />
+            </div>
+            <div class="bg-parchment border border-stitch p-2.5">
+              <label class="block text-xs font-semibold text-espresso mb-1">2. Back Photo</label>
+              <input id="file-back" type="file" accept="image/*" class="w-full text-[11px] text-espresso" />
+            </div>
+            <div class="bg-parchment border border-stitch p-2.5">
+              <label class="block text-xs font-semibold text-espresso mb-1">3. Lining Photo</label>
+              <input id="file-lining" type="file" accept="image/*" class="w-full text-[11px] text-espresso" />
+            </div>
+            <div class="bg-parchment border border-stitch p-2.5">
+              <label class="block text-xs font-semibold text-espresso mb-1">4. Collar / Detail</label>
+              <input id="file-collar" type="file" accept="image/*" class="w-full text-[11px] text-espresso" />
+            </div>
+          </div>
+        </div>
+
+        <div id="upload-progress-box" class="hidden bg-parchment border border-stitch p-3 text-xs text-espresso"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-stitch">
+          <p class="text-[11px] text-[#6E5C50]">Saves directly to Cloudinary. No database needed.</p>
+          <button id="submit-upload-btn" type="submit" class="bg-cognac hover:bg-espresso text-cream transition-colors px-6 py-2.5 text-sm font-medium rounded-none">
+            Upload to Catalogue
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Detail Lightbox Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-espresso/70 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-cream border border-stitch max-w-4xl w-full relative my-auto shadow-none">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-stitch bg-parchment">
+        <div class="flex items-center gap-3">
+          <span id="modal-code" class="swing-tag">NLJ-G01</span>
+          <span id="modal-category" class="text-xs text-[#6E5C50]">Gents</span>
+        </div>
+        <button id="close-product-modal" type="button" class="text-espresso hover:text-cognac text-sm font-medium px-2 py-1 border border-stitch bg-cream rounded-none">
+          Close [Esc]
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-7 p-5 sm:p-6 border-b md:border-b-0 md:border-r border-stitch bg-cream">
+          <div class="aspect-[3/4] w-full bg-parchment border border-stitch overflow-hidden relative">
+            <img id="modal-main-img" src="" alt="" class="w-full h-full object-cover" />
+            <span id="modal-angle-label" class="absolute bottom-3 left-3 bg-cream/95 border border-stitch px-2.5 py-1 text-xs text-espresso">
+              Front
+            </span>
+          </div>
+          <div id="modal-thumbnails" class="grid grid-cols-4 gap-2.5 mt-3"></div>
+        </div>
+
+        <div class="md:col-span-5 p-5 sm:p-6 flex flex-col justify-between bg-cream">
+          <div>
+            <h2 id="modal-title" class="font-display text-2xl sm:text-3xl text-espresso leading-tight"></h2>
+            <p id="modal-note" class="font-sans text-sm text-[#5C4B40] mt-2 leading-relaxed"></p>
+
+            <div class="border-t border-dashed border-stitch my-5"></div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-2.5">
+                <span class="font-semibold text-espresso">Available Colours</span>
+                <span id="modal-selected-colour" class="text-cognac font-medium"></span>
+              </div>
+              <div id="modal-swatches" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
+            <div class="border-t border-dashed border-stitch my-5"></div>
+
+            <dl class="space-y-2.5 text-sm">
+              <div class="flex justify-between gap-4 border-b border-stitch/60 pb-2">
+                <dt class="text-[#6E5C50]">Leather</dt>
+                <dd id="modal-leather" class="text-espresso font-medium text-right"></dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-stitch/60 pb-2">
+                <dt class="text-[#6E5C50]">Fit</dt>
+                <dd id="modal-fit" class="text-espresso font-medium text-right"></dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-stitch/60 pb-2">
+                <dt class="text-[#6E5C50]">Lining</dt>
+                <dd id="modal-lining" class="text-espresso font-medium text-right"></dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-[#6E5C50]">Closure</dt>
+                <dd id="modal-closure" class="text-espresso font-medium text-right"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-stitch">
+            <a
+              id="whatsapp-enquiry-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full flex items-center justify-center gap-2.5 bg-cognac hover:bg-espresso text-cream transition-colors py-3 px-4 text-sm font-medium rounded-none"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.49 1.34 5.01L2 22l5.13-1.34A9.96 9.96 0 0012.03 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.82 14.13c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/>
+              </svg>
+              <span>Enquire on WhatsApp</span>
+            </a>
+            <p class="text-[11px] text-[#6E5C50] text-center mt-2">
+              Opens WhatsApp with design code and chosen colour filled in.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store QR Code Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-espresso/70 flex items-center justify-center p-4">
+    <div class="bg-cream border border-stitch max-w-sm w-full p-6 relative">
+      <div class="flex items-center justify-between pb-3 border-b border-stitch no-print">
+        <span class="text-xs font-semibold text-cognac">Counter Display Card</span>
+        <button id="close-qr-btn" type="button" class="text-xs text-espresso hover:text-cognac border border-stitch px-2.5 py-1 bg-parchment rounded-none">
+          Close
+        </button>
+      </div>
+
+      <div id="qr-print-area" class="py-6 px-4 my-4 bg-parchment border border-dashed border-stitch flex flex-col items-center text-center">
+        <p class="font-display text-xl text-espresso">NICKY LEATHER JACKETS</p>
+        <p class="font-sans text-xs text-cognac mt-0.5">Agra • Fine Outerwear Atelier</p>
+        <div id="qrcode-container" class="bg-cream p-3.5 border border-stitch my-4"></div>
+        <p class="text-xs text-espresso font-medium">Scan to view our jacket catalogue</p>
+        <p id="qr-url-label" class="text-[11px] text-[#6E5C50] mt-1 break-all max-w-[230px]"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 no-print">
+        <button id="download-qr-btn" type="button" class="bg-espresso text-cream hover:bg-cognac transition-colors py-2.5 px-3 text-xs font-medium rounded-none">
+          Download QR
+        </button>
+        <button id="print-qr-btn" type="button" class="bg-parchment text-espresso border border-stitch hover:border-cognac transition-colors py-2.5 px-3 text-xs font-medium rounded-none">
+          Print Card
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SHOP & CLOUDINARY CONFIGURATION (ONLY FILL THESE 4 VALUES ONCE)
+    // =========================================================================
+    const SHOP_CONFIG = {
+      shopName: "NICKY LEATHER JACKETS",
+      tagline: "Agra • Fine Outerwear Atelier",
+      whatsappNumber: "917505199114",          // Your WhatsApp number with 91
+      cloudinaryCloudName: "dpusujq4l",  // From Cloudinary Dashboard (e.g., dxyz123abc)
+      cloudinaryUploadPreset: "nlj_unsigned",  // Your Unsigned Upload Preset name
+      catalogueTag: "nlj_catalogue",           // Common tag to fetch all jackets automatically
+      adminPin: "402028"                         // Change this PIN to protect your + Upload button
+    };
+
+    // Map common colour names to visual swatches automatically
+    const COLOR_HEX_MAP = {
+      "espresso brown": "#2A1B14",
+      "brown": "#4A2C18",
+      "dark brown": "#2A1B14",
+      "saddle cognac": "#8C4A22",
+      "cognac": "#8C4A22",
+      "tan": "#C68B59",
+      "warm tan": "#D3A877",
+      "biscuit tan": "#D3A877",
+      "black": "#18181B",
+      "charcoal black": "#1C1C1C",
+      "jet black": "#121212",
+      "maroon": "#5E1916",
+      "burgundy": "#5E1916",
+      "olive": "#3B442B",
+      "navy": "#1E293B",
+      "grey": "#57534E"
+    };
+
+    function getHexForColorName(name) {
+      const key = name.trim().toLowerCase();
+      return COLOR_HEX_MAP[key] || "#8C4A22";
+    }
+
+    // Fallback sample items shown only until you upload your first jacket to Cloudinary
+    const FALLBACK_SAMPLES = [
+      {
+        id: "nlj-g01",
+        code: "NLJ-G01",
+        name: "Agra Roadmaster Biker",
+        category: "Gents",
+        note: "Asymmetric front zip jacket with snap-down lapels and gusseted shoulders for easy arm movement.",
+        leather: "Full-grain sheep nappa",
+        fit: "Regular straight cut",
+        lining: "Quilted cotton twill",
+        closure: "Heavy antique brass zip",
+        colors: [
+          { name: "Espresso Brown", hex: "#2A1B14", photoIndex: 0 },
+          { name: "Saddle Cognac", hex: "#8C4A22", photoIndex: 1 },
+          { name: "Black", hex: "#18181B", photoIndex: 0 }
+        ],
+        photos: [
+          { label: "Front", url: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80" },
+          { label: "Back", url: "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=80" },
+          { label: "Lining", url: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80" },
+          { label: "Collar", url: "https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=900&q=80" }
+        ]
+      },
+      {
+        id: "nlj-l01",
+        code: "NLJ-L01",
+        name: "Atelier Cropped Moto",
+        category: "Ladies",
+        note: "Tailored waist-length pattern with princess seams, zipped cuffs, and neat top-stitched shoulder panels.",
+        leather: "Supple lambskin",
+        fit: "Tailored slim fit",
+        lining: "Smooth viscose twill",
+        closure: "Brushed nickel zip",
+        colors: [
+          { name: "Saddle Cognac", hex: "#8C4A22", photoIndex: 0 },
+          { name: "Espresso Brown", hex: "#2A1B14", photoIndex: 1 }
+        ],
+        photos: [
+          { label: "Front", url: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=900&q=80" },
+          { label: "Back", url: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80" },
+          { label: "Lining", url: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" },
+          { label: "Collar", url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. CLOUDINARY ZERO-DATABASE SYNC & GROUPING ENGINE
+    // =========================================================================
+    let catalogueItems = [];
+    let activeTab = "All";
+    let searchQuery = "";
+    let activeItem = null;
+    let activePhotoIndex = 0;
+    let activeColorIndex = 0;
+    let qrGenerated = false;
+    let isAdminUnlocked = false;
+
+    const ANGLE_ORDER = { "Front": 1, "Back": 2, "Lining": 3, "Collar": 4 };
+
+    async function loadCatalogueFromCloudinary() {
+      const statusEl = document.getElementById("sync-status");
+      const cloudName = SHOP_CONFIG.cloudinaryCloudName;
+
+      if (!cloudName || cloudName === "YOUR_CLOUD_NAME") {
+        catalogueItems = [...FALLBACK_SAMPLES];
+        statusEl.textContent = "Demo mode (Configure Cloudinary Cloud Name to go live)";
+        updateTabCounts();
+        renderGrid();
+        return;
+      }
+
+      statusEl.textContent = "Syncing catalogue...";
+      try {
+        const listUrl = `https://res.cloudinary.com/${cloudName}/image/list/${SHOP_CONFIG.catalogueTag}.json?t=${Date.now()}`;
+        const res = await fetch(listUrl);
+        if (!res.ok) throw new Error("Resource list not enabled or empty yet");
+
+        const data = await res.json();
+        const resources = data.resources || [];
+
+        if (resources.length === 0) {
+          catalogueItems = [...FALLBACK_SAMPLES];
+          statusEl.textContent = "Sample preview (Upload your first jacket)";
+        } else {
+          catalogueItems = groupCloudinaryResources(resources, cloudName);
+          statusEl.textContent = "";
+        }
+      } catch (err) {
+        console.warn("Cloudinary list fetch info:", err.message);
+        catalogueItems = [...FALLBACK_SAMPLES];
+        statusEl.textContent = "Showing samples (Upload a jacket or enable Resource List in Cloudinary)";
+      }
+
+      updateTabCounts();
+      renderGrid();
+    }
+
+    function groupCloudinaryResources(resources, cloudName) {
+      const groupedMap = new Map();
+
+      resources.forEach(item => {
+        const meta = item.context?.custom || {};
+        const code = (meta.code || item.public_id).trim().toUpperCase();
+        const angleLabel = meta.angle || "Front";
+        const optimizedUrl = `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_900/v${item.version}/${item.public_id}.${item.format}`;
+
+        if (!groupedMap.has(code)) {
+          const rawColors = (meta.colors || "Espresso Brown, Black")
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          groupedMap.set(code, {
+            id: code.toLowerCase(),
+            code: code,
+            name: meta.name || code,
+            category: meta.category === "Ladies" ? "Ladies" : "Gents",
+            note: meta.note || "Crafted in our Agra workshop. Available to order in listed colours.",
+            leather: meta.leather || "Full-grain leather",
+            fit: meta.fit || "Regular fit",
+            lining: meta.lining || "Cotton twill lining",
+            closure: meta.closure || "Metal zip closure",
+            colors: rawColors.map((cName, idx) => ({
+              name: cName,
+              hex: getHexForColorName(cName),
+              photoIndex: idx
+            })),
+            photos: []
+          });
+        }
+
+        groupedMap.get(code).photos.push({
+          label: angleLabel,
+          url: optimizedUrl,
+          order: ANGLE_ORDER[angleLabel] || 99
+        });
+      });
+
+      // Sort photos inside each jacket: Front -> Back -> Lining -> Collar
+      const result = Array.from(groupedMap.values());
+      result.forEach(jacket => {
+        jacket.photos.sort((a, b) => a.order - b.order);
+      });
+      return result;
+    }
+
+    // =========================================================================
+    // 3. ADMIN DIRECT CLOUDINARY UPLOAD HANDLER
+    // =========================================================================
+    const adminModalEl = document.getElementById("admin-modal");
+    const adminLockScreen = document.getElementById("admin-lock-screen");
+    const adminUploadForm = document.getElementById("admin-upload-form");
+
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      adminModalEl.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (isAdminUnlocked) {
+        adminLockScreen.classList.add("hidden");
+        adminUploadForm.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("close-admin-modal").addEventListener("click", () => {
+      adminModalEl.classList.add("hidden");
+      document.body.style.overflow = "";
+    });
+
+    document.getElementById("unlock-admin-btn").addEventListener("click", () => {
+      const entered = document.getElementById("admin-pin-input").value.trim();
+      if (entered === SHOP_CONFIG.adminPin) {
+        isAdminUnlocked = true;
+        document.getElementById("pin-error-msg").classList.add("hidden");
+        adminLockScreen.classList.add("hidden");
+        adminUploadForm.classList.remove("hidden");
+      } else {
+        document.getElementById("pin-error-msg").classList.remove("hidden");
+      }
+    });
+
+    async function uploadSinglePhotoToCloudinary(file, angleLabel, metaPayload) {
+      const url = `https://api.cloudinary.com/v1_1/${SHOP_CONFIG.cloudinaryCloudName}/image/upload`;
+      const formData = new FormData();
+
+      // Context string stores all jacket details directly inside Cloudinary metadata
+      const sanitize = str => String(str || "").replace(/[|=]/g, " ").trim();
+      const contextStr = [
+        `code=${sanitize(metaPayload.code)}`,
+        `name=${sanitize(metaPayload.name)}`,
+        `category=${sanitize(metaPayload.category)}`,
+        `note=${sanitize(metaPayload.note)}`,
+        `colors=${sanitize(metaPayload.colors)}`,
+        `leather=${sanitize(metaPayload.leather)}`,
+        `fit=${sanitize(metaPayload.fit)}`,
+        `lining=${sanitize(metaPayload.lining)}`,
+        `closure=${sanitize(metaPayload.closure)}`,
+        `angle=${sanitize(angleLabel)}`
+      ].join("|");
+
+      formData.append("file", file);
+      formData.append("upload_preset", SHOP_CONFIG.cloudinaryUploadPreset);
+      formData.append("folder", `nicky-leather/${metaPayload.category.toLowerCase()}`);
+      formData.append("tags", `${SHOP_CONFIG.catalogueTag},${metaPayload.code.toLowerCase()}`);
+      formData.append("context", contextStr);
+
+      const response = await fetch(url, { method: "POST", body: formData });
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.error?.message || "Upload failed");
+      }
+      return response.json();
+    }
+
+    adminUploadForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const progressBox = document.getElementById("upload-progress-box");
+      const submitBtn = document.getElementById("submit-upload-btn");
+
+      if (SHOP_CONFIG.cloudinaryCloudName === "YOUR_CLOUD_NAME") {
+        progressBox.classList.remove("hidden");
+        progressBox.textContent = "Please set your cloudinaryCloudName and cloudinaryUploadPreset inside SHOP_CONFIG in index.html first.";
+        return;
+      }
+
+      const metaPayload = {
+        code: document.getElementById("inp-code").value.trim().toUpperCase(),
+        category: document.getElementById("inp-category").value,
+        name: document.getElementById("inp-name").value.trim(),
+        note: document.getElementById("inp-note").value.trim(),
+        colors: document.getElementById("inp-colors").value.trim(),
+        leather: document.getElementById("inp-leather").value.trim(),
+        fit: document.getElementById("inp-fit").value.trim(),
+        lining: document.getElementById("inp-lining").value.trim(),
+        closure: document.getElementById("inp-closure").value.trim()
+      };
+
+      const filesToUpload = [
+        { label: "Front", file: document.getElementById("file-front").files[0] },
+        { label: "Back", file: document.getElementById("file-back").files[0] },
+        { label: "Lining", file: document.getElementById("file-lining").files[0] },
+        { label: "Collar", file: document.getElementById("file-collar").files[0] }
+      ].filter(entry => entry.file);
+
+      if (filesToUpload.length === 0) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Uploading...";
+      progressBox.classList.remove("hidden");
+
+      try {
+        for (let i = 0; i < filesToUpload.length; i++) {
+          const item = filesToUpload[i];
+          progressBox.textContent = `Uploading ${item.label} photo (${i + 1} of ${filesToUpload.length})...`;
+          await uploadSinglePhotoToCloudinary(item.file, item.label, metaPayload);
+        }
+
+        progressBox.textContent = `Uploaded ${metaPayload.code} successfully! Refreshing live catalogue...`;
+        adminUploadForm.reset();
+
+        setTimeout(async () => {
+          await loadCatalogueFromCloudinary();
+          adminModalEl.classList.add("hidden");
+          document.body.style.overflow = "";
+          progressBox.classList.add("hidden");
+        }, 1200);
+      } catch (err) {
+        progressBox.textContent = `Error: ${err.message}. Make sure your Cloudinary Upload Preset is set to Unsigned.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Upload to Catalogue";
+      }
+    });
+
+    // =========================================================================
+    // 4. LOOKBOOK RENDERING, SEARCH, MODAL & QR CODE
+    // =========================================================================
+    const gridEl = document.getElementById("catalogue-grid");
+    const emptyStateEl = document.getElementById("empty-state");
+    const filterSummaryEl = document.getElementById("active-filter-summary");
+    const searchInputEl = document.getElementById("search-input");
+
+    document.getElementById("header-shop-name").textContent = SHOP_CONFIG.shopName;
+    document.getElementById("header-tagline").textContent = SHOP_CONFIG.tagline;
+
+    function updateTabCounts() {
+      const allCount = catalogueItems.length;
+      const gentsCount = catalogueItems.filter(i => i.category === "Gents").length;
+      const ladiesCount = catalogueItems.filter(i => i.category === "Ladies").length;
+      document.getElementById("count-All").textContent = `(${allCount})`;
+      document.getElementById("count-Gents").textContent = `(${gentsCount})`;
+      document.getElementById("count-Ladies").textContent = `(${ladiesCount})`;
+    }
+
+    function getFilteredItems() {
+      return catalogueItems.filter(item => {
+        const matchesTab = activeTab === "All" || item.category === activeTab;
+        if (!matchesTab) return false;
+        if (!searchQuery.trim()) return true;
+
+        const q = searchQuery.toLowerCase().trim();
+        const inName = item.name.toLowerCase().includes(q);
+        const inCode = item.code.toLowerCase().includes(q);
+        const inColors = item.colors.some(c => c.name.toLowerCase().includes(q));
+        return inName || inCode || inColors;
+      });
+    }
+
+    function renderGrid() {
+      const items = getFilteredItems();
+      filterSummaryEl.textContent = `Showing ${items.length} ${items.length === 1 ? "pattern" : "patterns"}`;
+
+      if (items.length === 0) {
+        gridEl.innerHTML = "";
+        emptyStateEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyStateEl.classList.add("hidden");
+      gridEl.innerHTML = items.map(item => {
+        const primaryImg = item.photos[0]?.url || "";
+        const secondaryImg = item.photos[1]?.url || primaryImg;
+        const swatchesHtml = item.colors.map(c => `
+          <span
+            title="${c.name}"
+            class="w-3.5 h-3.5 rounded-full border border-espresso/40 inline-block"
+            style="background-color: ${c.hex};"
+          ></span>
+        `).join("");
+
+        return `
+          <article
+            data-id="${item.id}"
+            class="saddle-card p-5 cursor-pointer flex flex-col justify-between group"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3.5 relative z-10">
+                <span class="swing-tag">${item.code}</span>
+                <span class="text-xs text-[#6E5C50]">${item.category}</span>
+              </div>
+
+              <div class="lookbook-img-wrap aspect-[3/4] w-full border border-stitch">
+                <img
+                  src="${primaryImg}"
+                  alt="${item.name} — Front"
+                  loading="lazy"
+                  class="img-primary w-full h-full object-cover"
+                />
+                <img
+                  src="${secondaryImg}"
+                  alt="${item.name} — Alternate view"
+                  loading="lazy"
+                  class="img-secondary w-full h-full object-cover absolute inset-0 opacity-0"
+                />
+              </div>
+
+              <div class="mt-4 relative z-10">
+                <h2 class="font-display text-xl text-espresso group-hover:text-cognac transition-colors">
+                  ${item.name}
+                </h2>
+                <p class="font-sans text-xs text-[#5C4B40] mt-1 line-clamp-2">
+                  ${item.note}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-dashed border-stitch flex items-center justify-between relative z-10">
+              <div class="flex items-center gap-1.5">
+                ${swatchesHtml}
+              </div>
+              <span class="text-xs font-medium text-cognac group-hover:underline">
+                View angles →
+              </span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".saddle-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const item = catalogueItems.find(i => i.id === card.dataset.id);
+          if (item) openProductModal(item);
+        });
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("border-cognac", "text-espresso", "font-medium");
+          b.classList.add("border-transparent", "text-[#6E5C50]");
+        });
+        btn.classList.remove("border-transparent", "text-[#6E5C50]");
+        btn.classList.add("border-cognac", "text-espresso", "font-medium");
+        renderGrid();
+      });
+    });
+
+    searchInputEl.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      searchQuery = "";
+      searchInputEl.value = "";
+      activeTab = "All";
+      document.querySelector('.tab-btn[data-tab="All"]').click();
+    });
+
+    // Product Modal
+    const productModalEl = document.getElementById("product-modal");
+
+    function openProductModal(item) {
+      activeItem = item;
+      activePhotoIndex = 0;
+      activeColorIndex = 0;
+
+      document.getElementById("modal-code").textContent = item.code;
+      document.getElementById("modal-category").textContent = item.category;
+      document.getElementById("modal-title").textContent = item.name;
+      document.getElementById("modal-note").textContent = item.note;
+      document.getElementById("modal-leather").textContent = item.leather;
+      document.getElementById("modal-fit").textContent = item.fit;
+      document.getElementById("modal-lining").textContent = item.lining;
+      document.getElementById("modal-closure").textContent = item.closure;
+
+      renderModalGallery();
+      renderModalSwatches();
+      updateWhatsAppLink();
+
+      productModalEl.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderModalGallery() {
+      const currentPhoto = activeItem.photos[activePhotoIndex] || activeItem.photos[0];
+      const mainImg = document.getElementById("modal-main-img");
+      mainImg.src = currentPhoto.url;
+      mainImg.alt = `${activeItem.name} — ${currentPhoto.label}`;
+      document.getElementById("modal-angle-label").textContent = currentPhoto.label;
+
+      const thumbsEl = document.getElementById("modal-thumbnails");
+      thumbsEl.innerHTML = activeItem.photos.map((photo, idx) => {
+        const isSelected = idx === activePhotoIndex;
+        return `
+          <button
+            type="button"
+            data-photo-idx="${idx}"
+            class="thumb-btn text-left border ${isSelected ? "border-cognac" : "border-stitch"} bg-parchment p-1 transition-colors"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden">
+              <img src="${photo.url}" alt="${photo.label}" class="w-full h-full object-cover" />
+            </div>
+            <span class="block text-[11px] text-center py-1 ${isSelected ? "text-cognac font-semibold" : "text-espresso"}">
+              ${photo.label}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      thumbsEl.querySelectorAll(".thumb-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activePhotoIndex = Number(btn.dataset.photoIdx);
+          renderModalGallery();
+        });
+      });
+    }
+
+    function renderModalSwatches() {
+      const selectedColor = activeItem.colors[activeColorIndex] || { name: "Standard" };
+      document.getElementById("modal-selected-colour").textContent = selectedColor.name;
+
+      const swatchesContainer = document.getElementById("modal-swatches");
+      swatchesContainer.innerHTML = activeItem.colors.map((c, idx) => {
+        const isSelected = idx === activeColorIndex;
+        return `
+          <button
+            type="button"
+            data-color-idx="${idx}"
+            class="color-choice-btn inline-flex items-center gap-2 px-3 py-1.5 border text-xs transition-colors ${
+              isSelected
+                ? "border-cognac bg-parchment text-espresso font-medium"
+                : "border-stitch bg-cream text-[#5C4B40] hover:border-espresso"
+            }"
+          >
+            <span class="w-3.5 h-3.5 rounded-full border border-espresso/40" style="background-color: ${c.hex};"></span>
+            <span>${c.name}</span>
+          </button>
+        `;
+      }).join("");
+
+      swatchesContainer.querySelectorAll(".color-choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeColorIndex = Number(btn.dataset.colorIdx);
+          renderModalSwatches();
+          updateWhatsAppLink();
+        });
+      });
+    }
+
+    function updateWhatsAppLink() {
+      const chosenColor = activeItem.colors[activeColorIndex]?.name || "Standard";
+      const message = `Hello Nicky Leather Jackets, I would like to enquire about:\n• Pattern: ${activeItem.name}\n• Code: ${activeItem.code}\n• Colour: ${chosenColor}`;
+      const encoded = encodeURIComponent(message);
+      document.getElementById("whatsapp-enquiry-btn").href = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encoded}`;
+    }
+
+    function closeProductModal() {
+      productModalEl.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("close-product-modal").addEventListener("click", closeProductModal);
+    productModalEl.addEventListener("click", e => {
+      if (e.target === productModalEl) closeProductModal();
+    });
+
+    // Store QR Modal
+    const qrModalEl = document.getElementById("qr-modal");
+
+    document.getElementById("open-qr-btn").addEventListener("click", () => {
+      const liveUrl = window.location.href.split("#")[0];
+      document.getElementById("qr-url-label").textContent = liveUrl;
+
+      if (!qrGenerated) {
+        new QRCode(document.getElementById("qrcode-container"), {
+          text: liveUrl,
+          width: 180,
+          height: 180,
+          colorDark: "#2A1B14",
+          colorLight: "#FBF7F0",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        qrGenerated = true;
+      }
+
+      qrModalEl.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeQrModal() {
+      qrModalEl.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("close-qr-btn").addEventListener("click", closeQrModal);
+    qrModalEl.addEventListener("click", e => {
+      if (e.target === qrModalEl) closeQrModal();
+    });
+
+    document.getElementById("download-qr-btn").addEventListener("click", () => {
+      const canvas = document.querySelector("#qrcode-container canvas");
+      const img = document.querySelector("#qrcode-container img");
+      const dataUrl = canvas ? canvas.toDataURL("image/png") : img?.src;
+      if (!dataUrl) return;
+
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = "Nicky-Leather-Jackets-QR.png";
+      link.click();
+    });
+
+    document.getElementById("print-qr-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeProductModal();
+        closeQrModal();
+        adminModalEl.classList.add("hidden");
+      }
+    });
+
+    // Open admin modal directly if URL ends with #admin
+    if (window.location.hash === "#admin") {
+      document.getElementById("open-admin-btn").click();
+    }
+
+    // Boot
+    loadCatalogueFromCloudinary();
+  </script>
+</body>
+</html>
